@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём матери! От 10 класса</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'LogotyperRounded';
+    src: url('font.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background-color: #050204; color: #fceef3; line-height: 1.75; overflow-x: hidden; }
+  h1, h2, h3, .badge, .btn, .photo-placeholder, .photo-caption, .signature, .promise-num {
+    font-family: 'LogotyperRounded', 'Montserrat', sans-serif;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+  }
+
+  /* Лавовая лампа на черном фоне */
+  .lava-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #040103; pointer-events: none; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.55; mix-blend-mode: screen; }
+  .blob-1 { width: 460px; height: 460px; background: radial-gradient(circle, #ff2a7a, #800033); top: -10%; left: -8%; animation: lava1 18s infinite alternate ease-in-out; }
+  .blob-2 { width: 520px; height: 520px; background: radial-gradient(circle, #ff5c97, #59002b); bottom: -15%; right: -10%; animation: lava2 22s infinite alternate ease-in-out; }
+  .blob-3 { width: 380px; height: 380px; background: radial-gradient(circle, #ff0055, #4a0033); top: 40%; left: 30%; animation: lava3 16s infinite alternate ease-in-out; }
+  .blob-4 { width: 300px; height: 300px; background: radial-gradient(circle, #ff85b3, #7a003c); top: 15%; right: 20%; animation: lava1 20s infinite alternate-reverse ease-in-out; }
+
+  @keyframes lava1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(130px, 190px) scale(1.25); } 100% { transform: translate(-60px, 310px) scale(0.9); } }
+  @keyframes lava2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-150px, -170px) scale(1.2); } 100% { transform: translate(80px, -290px) scale(0.85); } }
+  @keyframes lava3 { 0% { transform: translate(0, 0) scale(0.9); } 50% { transform: translate(-130px, 110px) scale(1.3); } 100% { transform: translate(150px, -120px) scale(1); } }
+
+  .petals-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .petal { position: absolute; top: -10%; animation: fall linear infinite; filter: drop-shadow(0 0 8px rgba(255,77,136,0.7)); }
+  @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; } 15%, 85% { opacity: 0.85; } 100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; } }
+
+  header { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2.5rem 1.5rem; position: relative; z-index: 2; }
+  .badge { padding: 9px 24px; background: rgba(255,42,122,0.14); border: 1px solid rgba(255,117,151,0.45); color: #ff99bb; border-radius: 30px; font-size: 0.9rem; letter-spacing: 1.5px; margin-bottom: 1.6rem; box-shadow: 0 0 20px rgba(255,42,122,0.25); backdrop-filter: blur(8px); }
+  header h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1.2; margin-bottom: 1.4rem; animation: fadeUp 1.2s ease; }
+  header h1 span { background: linear-gradient(90deg, #ff66a3, #ffb3d1, #ff3385); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 25px rgba(255,51,133,0.45)); }
+  header p { max-width: 680px; font-size: 1.12rem; color: #e6ccd7; margin-bottom: 2.5rem; font-weight: 300; animation: fadeUp 1.5s ease; }
+  .btn { display: inline-block; padding: 16px 42px; background: linear-gradient(135deg, #ff2a7a, #b8004c); color: #fff; text-decoration: none; border-radius: 50px; font-size: 1rem; box-shadow: 0 10px 30px rgba(255,42,122,0.45); transition: 0.35s ease; border: 1px solid rgba(255,153,187,0.4); cursor: pointer; }
+  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(255,42,122,0.75); }
+
+  section { max-width: 1040px; margin: 0 auto; padding: 5rem 1.5rem; position: relative; z-index: 2; }
+  .section-title { text-align: center; font-size: clamp(1.9rem, 4.5vw, 2.9rem); margin-bottom: 0.7rem; color: #fff; text-shadow: 0 0 20px rgba(255,42,122,0.35); }
+  .divider { width: 95px; height: 2px; background: linear-gradient(90deg, transparent, #ff4d94, transparent); margin: 0 auto 1.2rem; }
+  .section-subtitle { text-align: center; color: #d8b4c2; max-width: 660px; margin: 0 auto 3.5rem; font-weight: 300; }
+  .reveal { opacity: 0; transform: translateY(35px); transition: 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .cards-grid, .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem; }
+  .card { background: rgba(14, 5, 10, 0.68); backdrop-filter: blur(16px); border: 1px solid rgba(255,92,151,0.28); padding: 2.3rem 1.8rem; border-radius: 24px; box-shadow: 0 14px 35px rgba(0,0,0,0.65), inset 0 0 20px rgba(255,42,122,0.06); transition: 0.4s ease; text-align: center; }
+  .card:hover { transform: translateY(-8px); border-color: #ff66a3; box-shadow: 0 18px 45px rgba(255,42,122,0.28); }
+  .card-icon { font-size: 2.3rem; margin-bottom: 1rem; display: inline-block; }
+  .card h3 { font-size: 1.45rem; margin-bottom: 0.8rem; color: #ff99c2; }
+  .card p { font-size: 0.96rem; color: #e6ced8; }
+
+  /* Блок обещаний */
+  .promises-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; }
+  .promise-item { background: rgba(20, 7, 15, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(255,92,151,0.25); border-radius: 20px; padding: 1.6rem 1.8rem; display: flex; gap: 1.1rem; align-items: flex-start; transition: 0.35s ease; }
+  .promise-item:hover { border-color: #ff66a3; transform: translateX(5px); }
+  .promise-num { font-size: 1.6rem; color: #ff5c97; line-height: 1.1; flex-shrink: 0; }
+  .promise-item p { font-size: 0.96rem; color: #ebd6df; }
+
+  .photo-frame { background: rgba(14, 5, 10, 0.75); backdrop-filter: blur(14px); border: 1px solid rgba(255,92,151,0.3); padding: 14px 14px 22px; border-radius: 18px; box-shadow: 0 14px 35px rgba(0,0,0,0.7); transition: 0.4s ease; }
+  .photo-frame:hover { transform: scale(1.03); border-color: #ff4d94; box-shadow: 0 16px 40px rgba(255,42,122,0.3); }
+  .photo-box { width: 100%; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at center, rgba(255,42,122,0.22), rgba(10,3,8,0.95)); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; border: 1px solid rgba(255,117,151,0.15); }
+  .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-placeholder { padding: 1.2rem; color: #ff99c2; font-size: 1.3rem; text-align: center; }
+  .photo-caption { text-align: center; font-size: 1.1rem; color: #fceef3; }
+
+  .letter-wrapper { max-width: 740px; margin: 0 auto; text-align: center; }
+  .letter-card { background: rgba(16, 5, 12, 0.84); backdrop-filter: blur(20px); border: 1px solid rgba(255,92,151,0.45); border-radius: 26px; padding: 3rem 2.4rem; box-shadow: 0 20px 60px rgba(255,42,122,0.28); margin-top: 2rem; display: none; text-align: left; }
+  .letter-card.open { display: block; animation: fadeUp 0.7s ease; }
+  .letter-card h3 { font-size: 1.85rem; color: #ff85b3; margin-bottom: 1.2rem; }
+  .letter-card p { margin-bottom: 1.15rem; color: #f7e1ea; font-size: 1.02rem; }
+  .signature { font-size: 1.45rem; text-align: right; margin-top: 1.8rem; color: #ff66a3; }
+  footer { text-align: center; padding: 3rem 1rem 4rem; color: #b892a3; font-size: 0.92rem; position: relative; z-index: 2; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+  <div class="lava-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <div class="petals-container" id="petals"></div>
+
+  <header>
+    <div class="badge">✨ С Днём матери • Поздравление от 10 класса ✨</div>
+    <h1>Самым родным и<br><span>любимым мамам</span></h1>
+    <p>Мы взрослеем, спорим о будущем, готовимся к экзаменам и вечно куда-то спешим — но точно знаем: за каждой нашей победой и счастливой улыбкой стоит ваша тихая, бесконечная забота. Эта страничка создана учениками 10 класса специально для вас!</p>
+    <a href="#reasons" class="btn">Читать поздравление ✨</a>
+  </header>
+
+  <section id="reasons">
+    <h2 class="section-title reveal">Спасибо вам за всё</h2>
+    <div class="divider reveal"></div>
+    <p class="section-subtitle reveal">Даже тысячи слов не хватит, чтобы перечислить всё, за что мы ценим и любим вас каждую минуту</p>
+    <div class="cards-grid">
+      <div class="card reveal">
+        <span class="card-icon">💖</span>
+        <h3>За дом, куда хочется бежать</h3>
+        <p>Каким бы сложным ни выдался школьный день, дома нас всегда ждут тепло, вкусный ужин и ощущение, что здесь нас поймут и примут любыми.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">🌸</span>
+        <h3>За безграничную веру в нас</h3>
+        <p>Даже когда мы сами сомневаемся в своих силах перед важной контрольной или проектом, вы смотрите на нас так, будто мы способны свернуть горы.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">✨</span>
+        <h3>За мудрость и терпение</h3>
+        <p>В 10 классе у нас бывает непростой характер и тысяча планов на вечер, но вы удивительным образом находите правильные слова вместо лишних нотаций.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">☕</span>
+        <h3>За утреннюю заботу</h3>
+        <p>За разбуженные вовремя утра, тёплый чай перед выходом и привычный вопрос «Ты точно тепло оделся?», в котором спрятано столько любви.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">🌷</span>
+        <h3>За поддержку наших мечтаний</h3>
+        <p>Вы не боитесь наших смелых идей, помогаете искать свой путь, радуетесь каждой пятёрке и учите не опускать руки при мелких неудачах.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">☀️</span>
+        <h3>За ваши сияющие глаза</h3>
+        <p>Когда вы улыбаетесь и смеётесь, на душе сразу становится легко. Ваша доброта и красота — главный пример для каждого из нас.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="promises">
+    <h2 class="section-title reveal">Честное слово 10 класса</h2>
+    <div class="divider reveal"></div>
+    <p class="section-subtitle reveal">В этот праздничный день мы хотим дать вам несколько важных обещаний от чистого сердца</p>
+    <div class="promises-list">
+      <div class="promise-item reveal">
+        <div class="promise-num">01</div>
+        <p>Всегда писать и звонить, когда добираемся до места, чтобы вы никогда лишний раз не волновались.</p>
+      </div>
+      <div class="promise-item reveal">
+        <div class="promise-num">02</div>
+        <p>Чаще говорить вам «спасибо» и обнимать просто так, без повода и праздничной даты в календаре.</p>
+      </div>
+      <div class="promise-item reveal">
+        <div class="promise-num">03</div>
+        <p>Беречь ваше время и силы, помогать по дому до того, как вы об этом попросите, и давать вам отдыхать.</p>
+      </div>
+      <div class="promise-item reveal">
+        <div class="promise-num">04</div>
+        <p>Стараться в учёбе и идти к своим целям так, чтобы у вас было ещё больше поводов гордиться нами!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="memories">
+    <h2 class="section-title reveal">Тёплые моменты</h2>
+    <div class="divider reveal"></div>
+    <p class="section-subtitle reveal">Мгновения детства и юности, которые навсегда остаются с нами</p>
+    <div class="gallery-grid">
+      <div class="photo-frame reveal">
+        <div class="photo-box"><div class="photo-placeholder">Любимые улыбки 🌸</div></div>
+        <div class="photo-caption">Самые красивые и родные</div>
+      </div>
+      <div class="photo-frame reveal">
+        <div class="photo-box"><div class="photo-placeholder">Школьные годы ✨</div></div>
+        <div class="photo-caption">Вы всегда рядом с нами</div>
+      </div>
+      <div class="photo-frame reveal">
+        <div class="photo-box"><div class="photo-placeholder">Семейный уют 💞</div></div>
+        <div class="photo-caption">Тепло, которое вы дарите</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="letter-wrapper reveal">
+      <h2 class="section-title">Наше главное послание</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Нажмите на кнопку ниже, чтобы распечатать праздничный конверт от всего класса</p>
+      <button class="btn" id="openLetterBtn">Открыть конверт 💌</button>
+      <div class="letter-card" id="letterBox">
+        <h3>Дорогие, бесценные и горячо любимые наши мамы!</h3>
+        <p>От всего нашего дружного 10 класса поздравляем вас с самым тёплым праздником осени — с Днём матери! В ежедневной суете среди уроков, кружков и домашних заданий мы не всегда успеваем сказать вслух главное: вы — самые важные люди в нашей жизни.</p>
+        <p>Спасибо вам за бессонные ночи в нашем детстве и за чуткие разговоры по душам сейчас. Спасибо за вашу нежность, за умение прощать наши промахи, за ваш уют, терпение и огромную безусловную любовь, которая оберегает нас каждый день.</p>
+        <p>Мы от всей души желаем вам крепкого здоровья, внутреннего спокойствия, лёгкости, вдохновения и исполнения самых заветных желаний. Пусть каждый ваш день начинается с улыбки и приятных новостей, а мы приложим все усилия, чтобы радовать вас как можно чаще!</p>
+        <div class="signature">Крепко обнимаем! Ваш 10 класс 💖</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Сделано вручную и с большой любовью ♥ учениками 10 класса • 29 ноября 2026</footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    document.getElementById('openLetterBtn').onclick = function() {
+      document.getElementById('letterBox').classList.add('open');
+      this.style.display = 'none';
+    };
+
+    const box = document.getElementById('petals');
+    const icons = ['🌸', '💖', '✨', '🌷'];
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      s.className = 'petal';
+      s.innerText = icons[i % icons.length];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (Math.random() * 12 + 14) + 'px';
+      s.style.animationDuration = (Math.random() * 7 + 9) + 's';
+      s.style.animationDelay = (Math.random() * 6) + 's';
+      box.appendChild(s);
+    }
+  </script>
+</body>
+</html>
